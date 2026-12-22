@@ -232,7 +232,7 @@ export function TechnicalSkills() {
  * The buttons under a publication or a talk. Built from whichever fields of
  * `Resources` are set, always in the same order, so entries line up.
  */
-export function ResourceButtons({ item }: { item: Resources }) {
+export function ResourceButtons({ item, compact }: { item: Resources; compact?: boolean }) {
   const buttons: { key: string; label: string; href: string }[] = [];
   const add = (key: string, label: Localized<string>, href?: string) => {
     if (href) buttons.push({ key, label: t(label), href });
@@ -255,7 +255,7 @@ export function ResourceButtons({ item }: { item: Resources }) {
   if (buttons.length === 0 && !item.bibtex) return null;
 
   return (
-    <div className="resource-links">
+    <div className={`resource-links${compact ? ' resource-links--compact' : ''}`}>
       {buttons.map(button => (
         <a
           key={button.key}
@@ -266,7 +266,7 @@ export function ResourceButtons({ item }: { item: Resources }) {
           {button.label}
         </a>
       ))}
-      {item.bibtex && (
+      {item.bibtex && !compact && (
         <details className="resource-bibtex">
           <summary className="resource-btn">{t(ui.resourceBibtex)}</summary>
           <pre>{item.bibtex.trim()}</pre>

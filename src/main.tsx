@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 import { portfolio } from './data/portfolio';
 import { site } from './config/site';
+import { ui } from './config/ui';
 import { setLocale, t, localeFromPath, projectSlugFromPath } from './i18n';
 import './styles/fonts.css';
 import './styles/portfolio.css';
@@ -17,13 +18,20 @@ const root = document.getElementById('root');
 if (!root) throw new Error('Missing page root');
 
 const slug = projectSlugFromPath(window.location.pathname);
+const isCv = /(^|\/)cv\.html?$/.test(window.location.pathname);
 
 // The built pages already carry the right title; this keeps the development
 // server, which does not run the prerender step, in step with them.
 const project = slug ? portfolio.projects.find(p => p.id === `project-${slug}`) : undefined;
-document.title = project ? `${t(project.name)} | ${t(site.name)}` : t(site.name);
+if (project) document.title = `${t(project.name)} | ${t(site.name)}`;
+else if (isCv) document.title = `${t(ui.cvNav)} | ${t(site.name)}`;
+else document.title = t(site.name);
 
-const app = <StrictMode><App projectId={slug ? `project-${slug}` : undefined} /></StrictMode>;
+const app = (
+  <StrictMode>
+    <App projectId={slug ? `project-${slug}` : undefined} page={isCv ? 'cv' : undefined} />
+  </StrictMode>
+);
 
 if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);

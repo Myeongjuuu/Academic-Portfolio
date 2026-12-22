@@ -163,3 +163,112 @@
 
 [data-theme="dark"] .project-hero-img { background: #111827; }
 [data-theme="dark"] .project-hero-img img { mix-blend-mode: multiply; filter: brightness(0.92); }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   CV page
+   Rows are a date column plus the entry. The whole page is built from the
+   records in src/data/portfolio.ts, so it stays in step with the home page.
+   ─────────────────────────────────────────────────────────────────────────── */
+.cv-page { max-width: 880px; margin: 0 auto; padding: 0 28px 80px; }
+
+.cv-hero { padding: 48px 0 36px; }
+.cv-eyebrow {
+  margin: 0 0 6px; color: var(--accent);
+  font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+}
+.cv-page h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; }
+.cv-intro { margin: 14px 0 0; max-width: 60ch; color: var(--muted); font-size: .9rem; line-height: 1.75; }
+
+.cv-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.cv-btn {
+  display: inline-flex; align-items: center; min-height: 38px; padding: 7px 20px;
+  border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); background: transparent;
+  font-size: .82rem; font-weight: 650; text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.cv-btn:hover { background: var(--accent-soft); text-decoration: none; }
+.cv-btn--primary { color: white; background: var(--accent); }
+.cv-btn--primary:hover { background: var(--accent-deep, var(--accent)); color: white; }
+
+/*
+ * One row, always. Wrapping left a single label stranded on a second line,
+ * so the row scrolls sideways instead on screens too narrow to hold it.
+ */
+.cv-toc {
+  display: flex; flex-wrap: nowrap; gap: 20px;
+  padding: 16px 0; margin-bottom: 8px;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.cv-toc::-webkit-scrollbar { display: none; }
+.cv-toc a {
+  flex: 0 0 auto; white-space: nowrap;
+  color: var(--muted); font-size: .78rem; font-weight: 600;
+}
+.cv-toc a:hover { color: var(--accent); }
+
+.cv-section { padding: 34px 0 10px; border-bottom: 1px solid var(--rule); }
+.cv-section:last-of-type { border-bottom: 0; }
+.cv-section > h2 {
+  display: flex; align-items: baseline; gap: 14px;
+  margin: 0 0 20px; font-size: 1.5rem; font-weight: 750; letter-spacing: -.01em;
+}
+.cv-section-num { color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .06em; }
+
+.cv-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; padding: 13px 0; }
+.cv-row + .cv-row { border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
+.cv-row-aside {
+  color: var(--muted); font-size: .76rem; font-weight: 600;
+  letter-spacing: .02em; padding-top: 2px;
+}
+.cv-row-title { margin: 0 0 3px; font-size: .92rem; font-weight: 700; line-height: 1.55; }
+.cv-row-title a { color: inherit; text-decoration: none; }
+.cv-row-title a:hover { color: var(--accent); }
+.cv-row-detail { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.65; }
+.cv-row-venue { margin: 3px 0 0; color: var(--muted); font-size: .8rem; }
+.cv-row-where { color: var(--muted); }
+.cv-skills { color: var(--ink); }
+
+/* Compact resource links: plain text, not pills, so CV rows stay dense. */
+.resource-links--compact { gap: 4px 14px; margin-top: 7px; }
+.resource-links--compact .resource-btn {
+  min-height: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: var(--accent);
+  font-size: .76rem; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.resource-links--compact .resource-btn:hover { background: transparent; color: var(--accent-deep, var(--accent)); }
+
+@media (max-width: 720px) {
+  .cv-page { padding: 0 18px 60px; }
+  /* Narrow enough that the row scrolls: fade the edge so the last label
+     reads as "there is more", not as a mistake. */
+  .cv-toc {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent);
+  }
+  .cv-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .cv-row-aside { order: -1; }
+  .cv-section > h2 { font-size: 1.3rem; }
+}
+
+/* ── Printing: Ctrl+P should give a clean CV with no site chrome ─────────── */
+@media print {
+  .project-page-nav, .cv-toc, .cv-actions, .custom-cursor, footer { display: none !important; }
+  .cv-page { max-width: none; padding: 0; }
+  .cv-hero { padding: 0 0 18px; }
+  .cv-page h1 { font-size: 2rem; }
+  .cv-section { padding: 14px 0 4px; break-inside: avoid; }
+  .cv-row { padding: 7px 0; break-inside: avoid; }
+  .cv-section > h2 { margin-bottom: 10px; font-size: 1.1rem; }
+  /* Print in black on white whatever the theme is, and spell links out. */
+  :root, [data-theme='dark'] {
+    --ink: #000; --muted: #333; --paper: #fff; --wash: #fff;
+    --rule: #bbb; --accent: #000; --accent-soft: #fff;
+  }
+  body { background: #fff; }
+  .resource-links--compact .resource-btn::after { content: ' (' attr(href) ')'; font-weight: 400; }
+  .resource-links--compact .resource-btn { text-decoration: none; }
+}

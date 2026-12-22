@@ -25,6 +25,16 @@ export const ui = {
   resourceBibtex: 'BibTeX',
   abstract: 'Abstract',
 
+  /* CV page */
+  cvNav: 'CV',
+  cvEyebrow: 'Curriculum Vitae',
+  cvHeading: 'CV.',
+  cvDownload: 'Download PDF',
+  cvEmail: 'Email me',
+  cvPrint: 'Print',
+  cvOnThisPage: 'CV sections',
+  cvBackHome: 'Home',
+
   /* Navigation and chrome */
   skipToContent: 'Skip to content',
   home: 'Home',

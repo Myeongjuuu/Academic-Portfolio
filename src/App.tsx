@@ -8,6 +8,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { CustomCursor } from './components/CustomCursor';
 import { News } from './components/News';
 import { ProjectPage } from './components/ProjectPage';
+import { CVPage } from './components/CVPage';
 import { portfolio } from './data/portfolio';
 import { isEnabled, navSections, sectionHeading, site } from './config/site';
 import { ui } from './config/ui';
@@ -15,7 +16,8 @@ import { t } from './i18n';
 import { useSectionNavigation } from './hooks/useSectionNavigation';
 import { Moon, Sun } from 'lucide-react';
 
-export default function App({ projectId }: { projectId?: string } = {}) {
+export default function App({ projectId, page }: { projectId?: string; page?: 'cv' } = {}) {
+  if (page === 'cv') return <CVPage />;
   const project = portfolio.projects.find(project => project.id === projectId);
   return project ? <ProjectPage project={project} /> : <HomePage />;
 }
@@ -94,6 +96,7 @@ function HomePage() {
             aria-current={navigation.active === navigation.domId(id) ? 'location' : undefined}
             onClick={event => navigation.navigate(event, navigation.domId(id))}>{t(label)}</a>
         ))}
+        {site.cv.enabled && <a href="cv.html">{t(ui.cvNav)}</a>}
       </nav>
       <div className="site-nav-right">
         <LanguageSwitcher />

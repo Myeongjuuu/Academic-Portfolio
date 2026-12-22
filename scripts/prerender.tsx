@@ -13,6 +13,7 @@ import { renderToString } from 'react-dom/server';
 import App from '../src/App';
 import { portfolio } from '../src/data/portfolio';
 import { site, locales, defaultLocale } from '../src/config/site';
+import { ui } from '../src/config/ui';
 import { setLocale, t, localeRoot, pageDepth, htmlLang } from '../src/i18n';
 import type { Locale } from '../src/i18n';
 
@@ -100,6 +101,18 @@ for (const locale of locales) {
   const home = atDepth(localized(template, locale, name), pageDepth(locale, false));
   writeFileSync(`dist/${root}index.html`, withBody(withHead(home, homeMetadata(locale)), renderToString(<App />)));
   pageCount++;
+
+  if (site.cv.enabled) {
+    const page = atDepth(
+      localized(template, locale, `${t(ui.cvNav)} | ${name}`),
+      pageDepth(locale, false)
+    );
+    writeFileSync(
+      `dist/${root}cv.html`,
+      withBody(withHead(page, alternateLinks('cv.html')), renderToString(<App page="cv" />))
+    );
+    pageCount++;
+  }
 
   for (const project of detailProjects) {
     const slug = project.id.replace(/^project-/, '');

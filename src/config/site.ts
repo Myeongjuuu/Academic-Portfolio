@@ -67,6 +67,11 @@ export interface SectionSetting {
   inFloatingNav: boolean;
 }
 
+/** Sections the CV page can show; each one is a list of records. */
+export type CVSectionId =
+  | 'education' | 'experience' | 'publications' | 'presentations'
+  | 'awards' | 'patents' | 'activities' | 'skills';
+
 export interface ProfileLink {
   label: Localized<string>;
   href: string;
@@ -164,6 +169,42 @@ export const site = {
    */
   templateNotice: true,
 
+  /* ── CV page ──────────────────────────────────────────────────────────── */
+
+  /**
+   * A printable CV at /cv.html, built from the records already in
+   * `src/data/portfolio.ts`. Nothing is written twice: edit a publication or
+   * a job once and both the home page and the CV follow.
+   */
+  cv: {
+    /** Adds a "CV" link to the navigation and builds the page. */
+    enabled: true,
+    /** One line under the heading. */
+    intro: 'Education, experience, publications, talks and awards. The same records as the home page, laid out to read and to print.' as Localized<string>,
+    /**
+     * Your own CV file, for the "Download PDF" button. Overwrite
+     * `public/files/cv.pdf` with yours, or point this at another path.
+     * Set it to `null` and the button disappears — the page still prints
+     * cleanly with Ctrl+P either way.
+     */
+    pdf: '/files/cv.pdf' as string | null,
+    /**
+     * Which records appear, and in what order. Only the factual sections
+     * belong here; the narrative ones (about, research interests, projects)
+     * stay on the home page rather than being repeated.
+     */
+    sections: [
+      'education',
+      'experience',
+      'publications',
+      'presentations',
+      'awards',
+      'patents',
+      'activities',
+      'skills',
+    ] as CVSectionId[],
+  },
+
   /** Year shown in the footer. */
   copyrightYear: new Date().getFullYear(),
   /**
@@ -260,6 +301,12 @@ export function navSections(nav: 'inTopNav' | 'inFloatingNav'): [SectionId, Loca
   return (Object.entries(site.sections) as [SectionId, SectionSetting][])
     .filter(([, setting]) => setting.enabled && setting[nav])
     .map(([id, setting]) => [id, setting.label]);
+}
+
+/** Short navigation label for a section — "Awards", not "Honors and Awards". */
+export function sectionLabel(id: SectionId): Localized<string> {
+  const setting: SectionSetting = site.sections[id];
+  return setting.label;
 }
 
 /** Heading text for a section, falling back to its navigation label. */

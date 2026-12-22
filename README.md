@@ -1,4 +1,4 @@
-# AcademicFolio
+# Academic Portfolio
 
 A prerendered academic homepage for researchers and graduate students —
 publications, presentations, projects with their own detail pages, a research
@@ -9,8 +9,20 @@ Every page is rendered to static HTML at build time, so your publication list is
 readable by search engines, by people with JavaScript disabled, and by anyone who
 opens a project link directly.
 
-**[→ See a live demo](https://your-username.github.io/)** *(replace with your own
-once deployed)*
+**[→ See the live demo](https://openprojectarchive.github.io/Academic-Portfolio/)**
+
+<!--
+  A screen recording goes here. GitHub only plays video that is hosted on its
+  own attachment CDN, so a file committed to this repository will not embed —
+  drag the .mp4 into the README editor (or into any issue comment) and GitHub
+  replaces it with a player tag. Paste that tag in place of the images below.
+-->
+
+![The home page: contact sidebar, headline and introduction](docs/images/home.png)
+
+| Publications, with an abstract toggle and resource buttons | A project page in dark mode |
+| --- | --- |
+| ![](docs/images/publications.png) | ![](docs/images/project-dark.png) |
 
 ---
 
@@ -28,6 +40,10 @@ once deployed)*
   from the page, from both navigation bars and from the tests.
 - **Project detail pages**, generated automatically at `projects/<slug>.html`, with
   datasets, results tables, screenshots and an "on this page" sidebar.
+- **A CV page** at `cv.html`, built from the same records — so it can never drift out
+  of step with the home page. Attach your own PDF, or let readers print it.
+- **Abstract toggles and resource buttons** on publications and talks: project page,
+  paper, DOI, code, dataset, slides, poster, video, BibTeX.
 - **Light and dark themes**, remembered between visits.
 - **Tests that check structure, not content** — they keep passing after you replace
   the sample data, and they catch broken image paths and dangling project references.
@@ -126,6 +142,26 @@ Talks in `presentations` take the same fields — attach a poster PDF with
 `projectId` points at an entry in `projects` rather than at a URL, so the
 button keeps working when you rename the project. Put PDFs in `public/files/`
 and they are served at `/files/<name>.pdf`.
+
+### The CV page
+
+`/cv.html` is built from the records already in `src/data/portfolio.ts` —
+education, experience, publications, talks, awards, patents, activities and
+skills. Nothing is written twice: add a paper once and it appears on both the
+home page and the CV. The narrative sections stay on the home page.
+
+```ts
+cv: {
+  enabled: true,                 // adds the "CV" link to the navigation
+  pdf: '/files/cv.pdf',          // the Download button; null hides it
+  sections: ['education', 'experience', 'publications', …],   // order
+},
+```
+
+Overwrite `public/files/cv.pdf` with your own file. The page also has print
+styles, so **Ctrl+P** gives a clean PDF with the site chrome stripped out and
+link targets spelled in full — useful if you would rather not keep a separate
+document up to date.
 
 ### Adding a project
 

@@ -161,6 +161,35 @@ test('your own name is highlighted in author lists', () => {
   assert.ok(html.includes(`<strong>${first}</strong>`), 'author name was not emphasised');
 });
 
+test('the CV page renders its sections and nothing is empty', () => {
+  if (!site.cv.enabled) return;
+  const html = renderToStaticMarkup(<App page="cv" />);
+  for (const id of site.cv.sections) {
+    const rows = {
+      education: portfolio.education, experience: portfolio.experience,
+      publications: portfolio.publications, presentations: portfolio.presentations,
+      awards: portfolio.awards, patents: portfolio.patents,
+      activities: portfolio.activities, skills: portfolio.technicalSkills,
+    }[id];
+    // An empty section is skipped rather than rendered as a bare heading.
+    assert.equal(
+      html.includes(`id="cv-${id}"`), rows.length > 0,
+      `cv section "${id}" should ${rows.length > 0 ? '' : 'not '}render`
+    );
+  }
+  // The CV must stay reachable from the home page and lead back to it.
+  assert.ok(html.includes('href="index.html"'), 'the CV has no way back home');
+  assert.ok(renderToStaticMarkup(<App />).includes('href="cv.html"'), 'no CV link in the navigation');
+});
+
+test('the CV download points at a file that exists', () => {
+  const pdf = site.cv.pdf;
+  if (!pdf) return;
+  if (pdf.startsWith('http')) return;
+  assert.ok(pdf.startsWith('/'), `cv.pdf should be a path under public/, got "${pdf}"`);
+  assert.ok(existsSync(`public${pdf}`), `missing public${pdf}`);
+});
+
 test('the site URL is usable for social-preview metadata', () => {
   assert.match(site.url, /^https?:\/\//, 'site.url must be absolute');
   assert.ok(site.url.endsWith('/'), 'site.url must end with a slash');
