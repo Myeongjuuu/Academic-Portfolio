@@ -228,11 +228,11 @@ One-time setup: in **Settings → Pages**, set **Source** to **GitHub Actions**.
 The build writes one set of pages per language, each with the right relative asset
 paths, plus `.nojekyll` so GitHub Pages serves the folders as they are.
 
-Scripts and stylesheets use relative paths, but images referenced from the data files
-(`/assets/images/…`) are root-absolute. The template therefore assumes it is served
-from the root of a domain — the `username.github.io` case. To serve it from a subpath
-(`username.github.io/portfolio/`), prefix those image paths with the subpath, or move
-them behind a helper of your own.
+Both layouts work: `username.github.io` and `username.github.io/<repo>/`. Write the
+paths in your data files from the site root as the samples do — `/assets/images/x.svg`,
+`/files/cv.pdf` — and the build rewrites each one relative to the page it lands on, so
+nothing has to know the subpath. If you add an `<img>` to a component of your own, put
+its path through `asset()` from `src/i18n.ts` and it will follow the same rule.
 
 ## Accessibility and performance
 

@@ -122,6 +122,34 @@ export function pageDepth(locale: Locale, isProjectPage: boolean): number {
   return (locale === defaultLocale ? 0 : 1) + (isProjectPage ? 1 : 0);
 }
 
+/**
+ * How deep the page being rendered sits. Set once per page, beside the
+ * locale, so `asset()` can work out how far up to reach.
+ */
+let currentDepth = 0;
+
+export function setPageDepth(depth: number): void {
+  currentDepth = depth;
+}
+
+export function getPageDepth(): number {
+  return currentDepth;
+}
+
+/**
+ * Rewrites a path to a file in `public/` so it is relative to the page being
+ * rendered. Write these paths from the site root in your config and data
+ * files — `/assets/images/figure.svg`, `/files/cv.pdf` — and this turns them
+ * into `assets/...` on a top-level page and `../assets/...` on a project
+ * page. Without it the site only works when it is served from the root of a
+ * domain: on GitHub Pages under `<user>.github.io/<repo>/`, every root path
+ * would miss the repository segment and 404. URLs are left alone.
+ */
+export function asset(path: string): string {
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
+  return '../'.repeat(currentDepth) + path.slice(1);
+}
+
 /** Link from the page being rendered to the same page in another language. */
 export function alternateHref(target: Locale, isProjectPage: boolean, projectSlug?: string): string {
   const up = '../'.repeat(pageDepth(currentLocale, isProjectPage));

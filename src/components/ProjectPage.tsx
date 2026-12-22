@@ -6,7 +6,7 @@ import { CustomCursor } from './CustomCursor';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { site } from '../config/site';
 import { ui, fill } from '../config/ui';
-import { t } from '../i18n';
+import { t, asset } from '../i18n';
 import { Moon, Sun } from 'lucide-react';
 import { ResultTables } from './ResultTables';
 
@@ -60,13 +60,13 @@ export function ProjectPage({ project: p }: { project: Project }) {
     {p.heroImages ? (
       <div className="project-hero-images">{p.heroImages.map(img =>
         <figure key={img.src} className="project-hero-img">
-          <img src={img.src} alt={t(img.alt)} />
+          <img src={asset(img.src)} alt={t(img.alt)} />
           {img.caption && <figcaption>{t(img.caption)}</figcaption>}
         </figure>
       )}</div>
     ) : p.image ? (
       <figure className="project-page-figure">
-        <div><img src={p.image.src} alt={t(p.image.alt)} /></div>
+        <div><img src={asset(p.image.src)} alt={t(p.image.alt)} /></div>
         {p.image.caption && <figcaption>{t(p.image.caption)}</figcaption>}
       </figure>
     ) : null}
@@ -149,7 +149,7 @@ export function ProjectPage({ project: p }: { project: Project }) {
               <div key={t(experiment.title)} className={experiment.image ? 'experiment-with-image' : undefined}>
                 <dt>{t(experiment.title)}</dt>
                 <dd>{t(experiment.description)}</dd>
-                {experiment.image && <dd className="experiment-image"><img src={experiment.image.src} alt={t(experiment.image.alt)} /></dd>}
+                {experiment.image && <dd className="experiment-image"><img src={asset(experiment.image.src)} alt={t(experiment.image.alt)} /></dd>}
               </div>
             ))}</dl>
           </section>
@@ -164,7 +164,7 @@ export function ProjectPage({ project: p }: { project: Project }) {
                   {s.caption && <strong>{t(s.caption)}</strong>}
                   {s.description && <p>{t(s.description)}</p>}
                 </div>
-                <img src={s.src} alt={t(s.alt)} />
+                <img src={asset(s.src)} alt={t(s.alt)} />
               </figure>
             ))}</div>
           </section>

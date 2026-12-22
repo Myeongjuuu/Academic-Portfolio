@@ -14,7 +14,7 @@ import { portfolio } from '../src/data/portfolio';
 import { isEnabled, sectionDomId, site, locales, defaultLocale } from '../src/config/site';
 import type { SectionId, SectionSetting } from '../src/config/site';
 import { ui } from '../src/config/ui';
-import { setLocale, t, alternateHref, localeFromPath, projectSlugFromPath, monthIndex } from '../src/i18n';
+import { setLocale, t, alternateHref, localeFromPath, projectSlugFromPath, monthIndex, setPageDepth } from '../src/i18n';
 import { Authors, ProjectCard, projectHref } from '../src/components/Content';
 
 const sectionIds = Object.keys(site.sections) as SectionId[];
@@ -188,6 +188,33 @@ test('the CV download points at a file that exists', () => {
   if (pdf.startsWith('http')) return;
   assert.ok(pdf.startsWith('/'), `cv.pdf should be a path under public/, got "${pdf}"`);
   assert.ok(existsSync(`public${pdf}`), `missing public${pdf}`);
+});
+
+test('assets are linked relative to the page, not from the site root', () => {
+  // A root-absolute path misses the repository segment when the site is
+  // served from a subpath, which is what GitHub Pages does by default:
+  // <user>.github.io/<repo>/ would look for the file at <user>.github.io/.
+  const pages: [string, string][] = [
+    ['home', renderToStaticMarkup(<App />)],
+    ...(site.cv.enabled ? [['cv', renderToStaticMarkup(<App page="cv" />)] as [string, string]] : []),
+  ];
+  setPageDepth(1);
+  pages.push(['project page', renderToStaticMarkup(<App projectId={portfolio.projects[0].id} />)]);
+  setPageDepth(0);
+
+  for (const [name, html] of pages) {
+    const rooted = html.match(/(?:src|href)="\/(?:assets|files)[^"]*"/g);
+    assert.equal(rooted, null, `${name} links an asset from the site root: ${rooted?.join(', ')}`);
+  }
+});
+
+test('a project page reaches assets one level up', () => {
+  setPageDepth(1);
+  const html = renderToStaticMarkup(<App projectId={portfolio.projects[0].id} />);
+  setPageDepth(0);
+  for (const src of html.match(/src="[^"]*(?:assets|files)\/[^"]*"/g) ?? []) {
+    assert.ok(src.includes('src="../'), `a project page should reach up for ${src}`);
+  }
 });
 
 test('the site URL is usable for social-preview metadata', () => {

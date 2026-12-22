@@ -2,7 +2,7 @@ import type { MouseEvent, ReactNode } from 'react';
 import { portfolio } from '../data/portfolio';
 import { site, sectionHeading } from '../config/site';
 import { ui, fill } from '../config/ui';
-import { t, tDefault, monthIndex } from '../i18n';
+import { t, tDefault, monthIndex, asset } from '../i18n';
 import type { Localized } from '../i18n';
 import type { Project, Resources, TimelineEntry } from '../types';
 import { SkillIcon } from './SkillIcon';
@@ -47,7 +47,7 @@ function ProfileLinkIcon({ icon, monochrome }: { icon?: string; monochrome?: boo
   if (!icon) return <LinkIcon size={17} aria-hidden="true" />;
   return (
     <img
-      src={`/assets/icons/${icon}`}
+      src={asset(`/assets/icons/${icon}`)}
       alt=""
       aria-hidden="true"
       className={monochrome ? 'profile-icon--mono' : undefined}
@@ -99,7 +99,7 @@ export function About() {
       <TemplateNotice />
       <div className="intro">
         <aside className="profile-sidebar" aria-label={t(ui.profileAndContact)}>
-          {site.portrait && <img className="portrait" src={site.portrait} alt={name} />}
+          {site.portrait && <img className="portrait" src={asset(site.portrait)} alt={name} />}
           <ul className="profile-links">
             {site.location && (
               <li className="profile-location"><MapPin size={17} aria-hidden="true" /><span>{t(site.location)}</span></li>
@@ -197,7 +197,7 @@ export function GitHubCard() {
     <div className="github-card">
       <div className="github-card-header">
         <ExternalLink href={`https://github.com/${handle}`} className="github-card-link">
-          <img src="/assets/icons/contact-github.svg" alt="" aria-hidden="true" className="github-card-icon" />
+          <img src={asset('/assets/icons/contact-github.svg')} alt="" aria-hidden="true" className="github-card-icon" />
           <span>{handle}</span>
           <span className="github-card-arrow">↗</span>
         </ExternalLink>
@@ -296,7 +296,7 @@ export function Publications() {
       return (
         <article className={`mj-paper${p.image ? '' : ' mj-without-image'}`} key={title}>
           {p.image && <figure className="mj-figure"><div className="mj-real-figure"><img
-            src={p.image} alt={p.imageAlt ? t(p.imageAlt) : title}
+            src={asset(p.image)} alt={p.imageAlt ? t(p.imageAlt) : title}
             width={p.imageWidth} height={p.imageHeight}
           /></div></figure>}
           <div className="mj-paper-copy">
@@ -432,9 +432,9 @@ export function ProjectCard({ project: p, navigate }: { project: Project; naviga
         {p.stack.length > 0 && <p className="project-stack"><span className="project-stack-label">{t(ui.stack)}</span>{p.stack.join(' · ')}</p>}
       </div>
       {p.cardImages ? (
-        <div className="project-visual project-visual-gallery">{p.cardImages.map(img => <img key={img.src} src={img.src} alt={t(img.alt)} loading="lazy" />)}</div>
+        <div className="project-visual project-visual-gallery">{p.cardImages.map(img => <img key={img.src} src={asset(img.src)} alt={t(img.alt)} loading="lazy" />)}</div>
       ) : (p.cardImage ?? p.image) && (() => { const img = p.cardImage ?? p.image!; return <figure className="project-visual project-visual-image">
-        <img src={img.src} alt={t(img.alt)} loading="lazy" />
+        <img src={asset(img.src)} alt={t(img.alt)} loading="lazy" />
         {img.caption && <figcaption>{t(img.caption)}</figcaption>}
       </figure>; })()}
     </div>

@@ -11,7 +11,7 @@ import { portfolio } from '../data/portfolio';
 import { site, sectionHeading, sectionLabel } from '../config/site';
 import type { CVSectionId } from '../config/site';
 import { ui } from '../config/ui';
-import { t } from '../i18n';
+import { t, asset } from '../i18n';
 import { Authors, ResourceButtons, SiteFooter } from './Content';
 import { CustomCursor } from './CustomCursor';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -185,7 +185,7 @@ export function CVPage() {
       {site.cv.intro && <p className="cv-intro">{t(site.cv.intro)}</p>}
       <div className="cv-actions">
         {site.cv.pdf && (
-          <a className="cv-btn cv-btn--primary" href={site.cv.pdf} download>{t(ui.cvDownload)}</a>
+          <a className="cv-btn cv-btn--primary" href={asset(site.cv.pdf)} download>{t(ui.cvDownload)}</a>
         )}
         {site.email && <a className="cv-btn" href={`mailto:${site.email}`}>{t(ui.cvEmail)}</a>}
       </div>

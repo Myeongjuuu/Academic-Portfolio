@@ -1,4 +1,5 @@
 import { Cpu, Database, Layers, Network, BarChart2, Sigma, type LucideIcon } from 'lucide-react';
+import { asset } from '../i18n';
 
 /**
  * Skills whose icon ships in `public/assets/icons/<value>.svg`.
@@ -42,13 +43,13 @@ export function SkillIcon({ skill }: { skill: string }) {
     const { code, file } = flags[skill];
     return (
       <span className="skill-flag-wrap" aria-hidden="true">
-        <img src={`/assets/icons/${file}`} alt="" className="skill-flag-img" />
+        <img src={asset(`/assets/icons/${file}`)} alt="" className="skill-flag-img" />
         <span className="skill-flag-code">{code}</span>
       </span>
     );
   }
   if (brands[skill]) {
-    return <img className="skill-icon" src={`/assets/icons/${brands[skill]}.svg`} alt="" aria-hidden="true" width={22} height={22} />;
+    return <img className="skill-icon" src={asset(`/assets/icons/${brands[skill]}.svg`)} alt="" aria-hidden="true" width={22} height={22} />;
   }
   const Icon = symbols[skill] ?? Layers;
   return <Icon className="skill-icon skill-symbol" size={22} strokeWidth={1.7} aria-hidden="true" />;

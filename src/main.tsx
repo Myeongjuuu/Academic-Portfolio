@@ -4,7 +4,7 @@ import App from './App';
 import { portfolio } from './data/portfolio';
 import { site } from './config/site';
 import { ui } from './config/ui';
-import { setLocale, t, localeFromPath, projectSlugFromPath } from './i18n';
+import { setLocale, setPageDepth, pageDepth, t, localeFromPath, projectSlugFromPath } from './i18n';
 import './styles/fonts.css';
 import './styles/portfolio.css';
 import './styles/project-detail.css';
@@ -19,6 +19,9 @@ if (!root) throw new Error('Missing page root');
 
 const slug = projectSlugFromPath(window.location.pathname);
 const isCv = /(^|\/)cv\.html?$/.test(window.location.pathname);
+// Asset paths are written from the site root and rewritten for each page, so
+// the site also works from a subpath; fix the depth before anything renders.
+setPageDepth(pageDepth(localeFromPath(window.location.pathname), Boolean(slug)));
 
 // The built pages already carry the right title; this keeps the development
 // server, which does not run the prerender step, in step with them.

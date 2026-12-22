@@ -14,7 +14,7 @@ import App from '../src/App';
 import { portfolio } from '../src/data/portfolio';
 import { site, locales, defaultLocale } from '../src/config/site';
 import { ui } from '../src/config/ui';
-import { setLocale, t, localeRoot, pageDepth, htmlLang } from '../src/i18n';
+import { setLocale, setPageDepth, t, localeRoot, pageDepth, htmlLang } from '../src/i18n';
 import type { Locale } from '../src/i18n';
 
 const template = readFileSync('dist/index.html', 'utf8');
@@ -98,11 +98,13 @@ for (const locale of locales) {
   if (root) mkdirSync(`dist/${root}`, { recursive: true });
   mkdirSync(`dist/${root}projects`, { recursive: true });
 
+  setPageDepth(pageDepth(locale, false));
   const home = atDepth(localized(template, locale, name), pageDepth(locale, false));
   writeFileSync(`dist/${root}index.html`, withBody(withHead(home, homeMetadata(locale)), renderToString(<App />)));
   pageCount++;
 
   if (site.cv.enabled) {
+    setPageDepth(pageDepth(locale, false));
     const page = atDepth(
       localized(template, locale, `${t(ui.cvNav)} | ${name}`),
       pageDepth(locale, false)
@@ -114,6 +116,7 @@ for (const locale of locales) {
     pageCount++;
   }
 
+  setPageDepth(pageDepth(locale, true));
   for (const project of detailProjects) {
     const slug = project.id.replace(/^project-/, '');
     const page = atDepth(
