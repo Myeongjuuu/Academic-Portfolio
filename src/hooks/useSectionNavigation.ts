@@ -40,10 +40,21 @@ export function useSectionNavigation() {
       main.style.paddingBottom = `${Math.max(0, window.innerHeight - offset - lastSection.getBoundingClientRect().height - footer.getBoundingClientRect().height)}px`;
     }
     function updateActive() {
+      // The reading line sits below the sticky navigation rather than flush
+      // against it. Flush, a section only counts as current once its top is
+      // exactly under the bar, so the heading you are looking at can still be
+      // showing the previous section as current — and a few pixels of scroll
+      // flip it back and forth. Opening an abstract is enough: the page grows,
+      // the browser nudges the scroll position to keep the content steady, and
+      // the highlight jumps to the section above. A third of the way down the
+      // visible area is far enough to be stable, and since the sections tile
+      // the page without gaps the line always falls inside exactly one of
+      // them, so every section takes its turn.
+      const reading = offset + Math.max(0, window.innerHeight - offset) / 3;
       let current = '';
       for (const [id] of sections) {
         const section = document.getElementById(sectionDomId[id]);
-        if (section && section.getBoundingClientRect().top <= offset + 2) current = sectionDomId[id];
+        if (section && section.getBoundingClientRect().top <= reading) current = sectionDomId[id];
       }
       setActive(current);
     }
