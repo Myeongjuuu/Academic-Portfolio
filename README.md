@@ -9,12 +9,12 @@ Every page is rendered to static HTML at build time, so your publication list is
 readable by search engines, by people with JavaScript disabled, and by anyone who
 opens a project link directly.
 
-![A captioned tour of the template, nine screens with a caption under each naming the file you edit: the home page, the sample-content panel, publications, an abstract folded open with its resource links, a project page, the CV page and the records it shares with the home page, and dark mode](docs/images/demo.gif)
+![A captioned tour of the template, nine screens with a caption under each naming the file you edit: the home page, the sample-content panel, publications, an abstract folded open with its resource links, a project page, the CV page and the records it shares with the home page, and dark mode](docs/images/tour.gif)
 
 **[→ See it live](https://openprojectarchive.github.io/Academic-Portfolio/)** · [the CV page](https://openprojectarchive.github.io/Academic-Portfolio/cv.html)
 
 <!--
-  The tour above is docs/images/demo.gif. To replace it with a recording of
+  The tour above is docs/images/tour.gif. To replace it with a recording of
   your own site, either overwrite that file, or drag an .mp4 into the README
   editor on github.com — GitHub uploads it to its attachment CDN and turns it
   into a player. A video file committed to the repository will NOT play: the
