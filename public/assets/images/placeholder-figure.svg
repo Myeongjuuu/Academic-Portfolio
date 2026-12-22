@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="Placeholder figure">
+  <rect width="960" height="440" fill="#f4f6f9"/>
+  <g fill="none" stroke="#c6d2e0" stroke-width="2">
+    <rect x="60" y="120" width="180" height="200" rx="6"/>
+    <rect x="390" y="90" width="180" height="260" rx="6"/>
+    <rect x="720" y="120" width="180" height="200" rx="6"/>
+    <path d="M240 220h150M570 220h150"/>
+  </g>
+  <g fill="#c6d2e0">
+    <path d="M384 213l-14-9v18zM714 213l-14-9v18z"/>
+  </g>
+  <g fill="#8c9bad" font-family="system-ui, sans-serif" font-size="19" text-anchor="middle">
+    <text x="150" y="226">Input</text>
+    <text x="480" y="226">Model</text>
+    <text x="810" y="226">Output</text>
+  </g>
+  <text x="480" y="400" fill="#a3b0c0" font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+    Replace with your own figure — public/assets/images/
+  </text>
+</svg>

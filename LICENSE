@@ -19,3 +19,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+This licence covers the template's source code only.
+
+Icons under public/assets/icons/ are third-party works distributed under their
+own licences, which are included in that directory:
+
+  - Simple Icons (CC0 1.0) ......... SIMPLE-ICONS-LICENSE.txt
+  - Lucide (ISC) ................... LUCIDE-LICENSE.txt
+  - Bootstrap Icons (MIT) .......... BOOTSTRAP-ICONS-LICENSE.txt
+
+Brand marks remain the property of their respective owners.
+
+Content you add — your text, figures, portrait and publication data — is yours
+and is not covered by this licence.
