@@ -9,20 +9,17 @@ Every page is rendered to static HTML at build time, so your publication list is
 readable by search engines, by people with JavaScript disabled, and by anyone who
 opens a project link directly.
 
-**[→ See the live demo](https://openprojectarchive.github.io/Academic-Portfolio/)**
+![A tour of the template: the home page, the About section, publications with an abstract toggle and resource buttons, a project page, the CV page, and all of it again in dark mode](docs/images/demo.gif)
+
+**[→ See it live](https://openprojectarchive.github.io/Academic-Portfolio/)** · [the CV page](https://openprojectarchive.github.io/Academic-Portfolio/cv.html)
 
 <!--
-  A screen recording goes here. GitHub only plays video that is hosted on its
-  own attachment CDN, so a file committed to this repository will not embed —
-  drag the .mp4 into the README editor (or into any issue comment) and GitHub
-  replaces it with a player tag. Paste that tag in place of the images below.
+  The tour above is docs/images/demo.gif. To replace it with a recording of
+  your own site, either overwrite that file, or drag an .mp4 into the README
+  editor on github.com — GitHub uploads it to its attachment CDN and turns it
+  into a player. A video file committed to the repository will NOT play: the
+  README sanitizer strips the tag, which is why this is a GIF.
 -->
-
-![The home page: contact sidebar, headline and introduction](docs/images/home.png)
-
-| Publications, with an abstract toggle and resource buttons | A project page in dark mode |
-| --- | --- |
-| ![](docs/images/publications.png) | ![](docs/images/project-dark.png) |
 
 ---
 
