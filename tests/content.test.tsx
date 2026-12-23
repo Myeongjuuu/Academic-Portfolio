@@ -186,6 +186,19 @@ test('the CV page renders its sections and nothing is empty', () => {
   assert.ok(renderToStaticMarkup(<App />).includes('href="cv.html"'), 'no CV link in the navigation');
 });
 
+test('the CV includes the configured profile and contact links', () => {
+  if (!site.cv.enabled) return;
+  const html = renderToStaticMarkup(<App page="cv" />);
+  const links = html.match(/<ul class="cv-profile-links"[^>]*>.*?<\/ul>/)?.[0] ?? '';
+  assert.equal(Boolean(links), Boolean(site.email || site.links.length));
+  // Render the expected attribute through React to handle escaped URL characters.
+  const hrefAttribute = (href: string) => renderToStaticMarkup(<a href={href} />).match(/href="[^"]*"/)?.[0] ?? '';
+  if (site.email) assert.ok(links.includes(hrefAttribute(`mailto:${site.email}`)));
+  for (const link of site.links) {
+    assert.ok(links.includes(hrefAttribute(link.href)), `missing CV profile link: ${link.href}`);
+  }
+});
+
 test('the CV download points at a file that exists', () => {
   const pdf = site.cv.pdf;
   if (!pdf) return;

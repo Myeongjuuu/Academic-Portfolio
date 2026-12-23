@@ -12,7 +12,7 @@ import { site, sectionHeading, sectionLabel } from '../config/site';
 import type { CVSectionId } from '../config/site';
 import { ui } from '../config/ui';
 import { t, asset } from '../i18n';
-import { Authors, ResourceButtons, SiteFooter } from './Content';
+import { Authors, ExternalLink, ProfileLinkIcon, ResourceButtons, SiteFooter } from './Content';
 import { CustomCursor } from './CustomCursor';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Download, Mail, Moon, Sun } from 'lucide-react';
@@ -241,17 +241,31 @@ export function CVPage() {
         <h1>{t(ui.cvHeading)}</h1>
         {site.cv.intro && <p className="cv-intro">{t(site.cv.intro)}</p>}
       </div>
-      {(site.cv.pdf || site.email) && <div className="cv-actions">
+      {(site.cv.pdf || site.email || site.links.length > 0) && <div className="cv-actions">
         {site.cv.pdf && (
           <a className="cv-btn cv-btn--primary" href={asset(site.cv.pdf)} download>
             <Download size={17} aria-hidden="true" />
             {t(ui.cvDownload)}
           </a>
         )}
-        {site.email && <a className="cv-btn cv-btn--email" href={`mailto:${site.email}`}>
-          <Mail size={17} aria-hidden="true" />
-          {t(ui.cvEmail)}
-        </a>}
+        {(site.email || site.links.length > 0) && (
+          <ul className="cv-profile-links" aria-label={t(ui.profileAndContact)}>
+            {site.email && <li>
+              <a href={`mailto:${site.email}`}>
+                <Mail size={17} aria-hidden="true" />
+                <span>{t(ui.cvEmail)}</span>
+              </a>
+            </li>}
+            {site.links.map(link => (
+              <li key={link.href}>
+                <ExternalLink href={link.href}>
+                  <ProfileLinkIcon icon={link.icon} monochrome={link.monochrome} />
+                  <span>{t(link.label)}</span>
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>}
     </header>
 

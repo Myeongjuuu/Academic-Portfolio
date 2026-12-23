@@ -173,9 +173,7 @@
 
 .cv-page .project-page-nav { border-color: var(--rule); }
 .cv-hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end; gap: 24px;
-  padding: 44px 0 32px;
+  padding: 44px 0 26px;
 }
 .cv-hero-copy { min-width: 0; }
 .cv-eyebrow {
@@ -188,11 +186,11 @@
 }
 .cv-intro { margin: 12px 0 0; max-width: 56ch; color: var(--muted); font-size: .9rem; line-height: 1.65; }
 
-.cv-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cv-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 22px; }
 .cv-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 42px; padding: 8px 13px;
-  border: 1px solid var(--rule); border-radius: 6px;
+  border: 1px solid var(--rule); border-radius: 8px;
   color: var(--ink); background: var(--paper);
   font-size: .82rem; font-weight: 650; text-decoration: none; white-space: nowrap;
   transition: background .15s, border-color .15s, color .15s;
@@ -200,8 +198,23 @@
 .cv-btn:hover { background: var(--wash); border-color: var(--muted); text-decoration: none; }
 .cv-btn--primary { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 .cv-btn--primary:hover { color: var(--paper); background: var(--muted); border-color: var(--muted); }
-.cv-btn--email { border-color: transparent; }
-.cv-btn--email:hover { border-color: var(--rule); }
+
+/* Contact links are secondary to the document download, not another row of buttons. */
+.cv-profile-links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px;
+  margin: 0; padding: 0; list-style: none; min-width: 0;
+}
+.cv-btn + .cv-profile-links { padding-left: 16px; border-left: 1px solid var(--rule); }
+.cv-profile-links a {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+  padding: 5px 8px; border-radius: 5px; color: var(--muted);
+  font-size: .8rem; font-weight: 550; white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.cv-profile-links a:hover { color: var(--ink); background: var(--wash); text-decoration: none; }
+.cv-profile-links img, .cv-profile-links svg { width: 17px; height: 17px; flex: 0 0 17px; }
+.cv-profile-links img { object-fit: contain; }
+[data-theme="dark"] .cv-profile-links img.profile-icon--mono { filter: invert(1) brightness(1.45); }
 
 /* The section index stays available while reading. On narrow screens it
    remains a single, horizontally scrollable row with a visible scrollbar. */
@@ -259,7 +272,11 @@
 
 @media (max-width: 720px) {
   .cv-page { padding-bottom: 60px; }
-  .cv-hero { grid-template-columns: 1fr; align-items: start; gap: 18px; padding: 32px 0 24px; }
+  .cv-hero { padding: 32px 0 24px; }
+  .cv-actions { gap: 8px; margin-top: 18px; flex-direction: column; align-items: flex-start; }
+  .cv-btn + .cv-profile-links { padding-left: 0; border-left: 0; }
+  .cv-profile-links { gap: 2px 4px; }
+  .cv-profile-links a { padding: 5px 7px; }
   .cv-page .project-page-nav { gap: 12px; flex-wrap: wrap; }
   .cv-page .project-page-nav-right { gap: 12px; flex-wrap: wrap; }
   .cv-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }

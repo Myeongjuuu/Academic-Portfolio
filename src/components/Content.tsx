@@ -43,7 +43,7 @@ export function ExternalLink({ href, children, className }: { href: string; chil
   return <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
-function ProfileLinkIcon({ icon, monochrome }: { icon?: string; monochrome?: boolean }) {
+export function ProfileLinkIcon({ icon, monochrome }: { icon?: string; monochrome?: boolean }) {
   if (!icon) return <LinkIcon size={17} aria-hidden="true" />;
   return (
     <img
