@@ -176,6 +176,10 @@ test('the CV page renders its sections and nothing is empty', () => {
       html.includes(`id="cv-${id}"`), rows.length > 0,
       `cv section "${id}" should ${rows.length > 0 ? '' : 'not '}render`
     );
+    if (site.cv.sections.filter(section => html.includes(`id="cv-${section}"`)).length > 1) {
+      assert.equal(html.includes(`href="#cv-${id}"`), rows.length > 0,
+        `CV section "${id}" should have a matching direct navigation link`);
+    }
   }
   // The CV must stay reachable from the home page and lead back to it.
   assert.ok(html.includes('href="index.html"'), 'the CV has no way back home');

@@ -6,7 +6,7 @@
  * appears in both places. The narrative sections (about, research interests,
  * projects, news) are deliberately left out; a CV is a record, not a pitch.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { portfolio } from '../data/portfolio';
 import { site, sectionHeading, sectionLabel } from '../config/site';
 import type { CVSectionId } from '../config/site';
@@ -15,7 +15,7 @@ import { t, asset } from '../i18n';
 import { Authors, ResourceButtons, SiteFooter } from './Content';
 import { CustomCursor } from './CustomCursor';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { Moon, Sun } from 'lucide-react';
+import { Download, Mail, Moon, Sun } from 'lucide-react';
 
 /** The CV sits beside index.html, so links to it need no prefix. */
 const HOME = 'index.html';
@@ -156,8 +156,64 @@ const counts: Record<CVSectionId, () => number> = {
   skills: () => portfolio.technicalSkills.length,
 };
 
+const sections = site.cv.sections.filter(id => counts[id]() > 0);
+
+/** Track the section below the sticky index, including direct hash links. */
+function useCVNavigation() {
+  const [active, setActive] = useState<CVSectionId | null>(null);
+  const tocRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const toc = tocRef.current;
+      const readingLine = (toc?.getBoundingClientRect().height ?? 0) + 40;
+      let current: CVSectionId | null = null;
+      for (const id of sections) {
+        const section = document.getElementById(`cv-${id}`);
+        if (section && section.getBoundingClientRect().top <= readingLine) current = id;
+      }
+      // A short final section may never reach the reading line.
+      const last = sections[sections.length - 1];
+      if (last && window.scrollY > 0 &&
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = last;
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('hashchange', schedule);
+    };
+  }, []);
+
+  useEffect(() => {
+    const toc = tocRef.current;
+    const link = toc?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!toc || !link) return;
+    // Keep the current tab in view on narrow screens without scrolling the page.
+    const bounds = toc.getBoundingClientRect();
+    const item = link.getBoundingClientRect();
+    if (item.left < bounds.left || item.right > bounds.right) {
+      toc.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2;
+    }
+  }, [active]);
+
+  return { active, tocRef };
+}
+
 export function CVPage() {
-  const sections = site.cv.sections.filter(id => counts[id]() > 0);
+  const { active, tocRef } = useCVNavigation();
 
   const [dark, setDark] = useState(() => {
     try { return localStorage.getItem('theme') === 'dark'; } catch { return false; }
@@ -180,33 +236,40 @@ export function CVPage() {
     </nav>
 
     <header className="cv-hero">
-      <p className="cv-eyebrow">{t(ui.cvEyebrow)}</p>
-      <h1>{t(ui.cvHeading)}</h1>
-      {site.cv.intro && <p className="cv-intro">{t(site.cv.intro)}</p>}
-      <div className="cv-actions">
-        {site.cv.pdf && (
-          <a className="cv-btn cv-btn--primary" href={asset(site.cv.pdf)} download>{t(ui.cvDownload)}</a>
-        )}
-        {site.email && <a className="cv-btn" href={`mailto:${site.email}`}>{t(ui.cvEmail)}</a>}
+      <div className="cv-hero-copy">
+        <p className="cv-eyebrow">{t(ui.cvEyebrow)}</p>
+        <h1>{t(ui.cvHeading)}</h1>
+        {site.cv.intro && <p className="cv-intro">{t(site.cv.intro)}</p>}
       </div>
+      {(site.cv.pdf || site.email) && <div className="cv-actions">
+        {site.cv.pdf && (
+          <a className="cv-btn cv-btn--primary" href={asset(site.cv.pdf)} download>
+            <Download size={17} aria-hidden="true" />
+            {t(ui.cvDownload)}
+          </a>
+        )}
+        {site.email && <a className="cv-btn cv-btn--email" href={`mailto:${site.email}`}>
+          <Mail size={17} aria-hidden="true" />
+          {t(ui.cvEmail)}
+        </a>}
+      </div>}
     </header>
 
     {sections.length > 1 && (
-      <nav className="cv-toc" aria-label={t(ui.cvOnThisPage)}>
+      <nav ref={tocRef} className="cv-toc" aria-label={t(ui.cvOnThisPage)}>
         {sections.map(id => (
-          <a key={id} href={`#cv-${id}`}>{t(sectionLabel(id))}</a>
+          <a key={id} href={`#cv-${id}`} aria-current={active === id ? 'location' : undefined}>
+            {t(sectionLabel(id))}
+          </a>
         ))}
       </nav>
     )}
 
-    {sections.map((id, index) => {
+    {sections.map(id => {
       const Section = renderers[id];
       return (
         <section key={id} id={`cv-${id}`} className="cv-section">
-          <h2>
-            <span className="cv-section-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            {t(sectionHeading(id))}
-          </h2>
+          <h2>{t(sectionHeading(id))}</h2>
           <Section />
         </section>
       );
