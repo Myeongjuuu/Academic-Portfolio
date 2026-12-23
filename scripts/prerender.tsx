@@ -9,6 +9,7 @@
  * rewritten per directory depth below.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App';
 import { portfolio } from '../src/data/portfolio';
@@ -17,8 +18,22 @@ import { ui } from '../src/config/ui';
 import { setLocale, setPageDepth, t, localeRoot, pageDepth, htmlLang } from '../src/i18n';
 import type { Locale } from '../src/i18n';
 
-const template = readFileSync('dist/index.html', 'utf8');
+let template = readFileSync('dist/index.html', 'utf8');
 if (!template.includes('<div id="root"></div>')) throw new Error('Missing prerender mount');
+
+// Use stable entry paths to avoid a cached HTML page requesting a deleted
+// content-hashed file after a GitHub Pages deployment. A content revision
+// still lets fresh HTML bypass cached CSS and JS. Fail the build if either
+// resource is missing or Vite's generated HTML does not reference it.
+for (const [attribute, filename] of [['src', 'portfolio.js'], ['href', 'portfolio.css']] as const) {
+  const path = `./assets/${filename}`;
+  const reference = `${attribute}="${path}"`;
+  if (!template.includes(reference)) throw new Error(`Missing entry reference: ${reference}`);
+  const bytes = readFileSync(`dist/assets/${filename}`);
+  if (!bytes.length) throw new Error(`Empty entry resource: ${filename}`);
+  const revision = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  template = template.replaceAll(reference, `${attribute}="${path}?v=${revision}"`);
+}
 
 function escapeAttribute(value: string) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

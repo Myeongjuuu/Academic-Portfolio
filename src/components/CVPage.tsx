@@ -17,8 +17,8 @@ import { CustomCursor } from './CustomCursor';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Download, Mail, Moon, Sun } from 'lucide-react';
 
-/** The CV sits beside index.html, so links to it need no prefix. */
-const HOME = 'index.html';
+/** Use the locale's canonical directory URL, not a separately cached index.html. */
+const HOME = './';
 
 /** One record: a date on the left, the entry on the right. */
 function Row({ aside, children }: { aside?: string; children: React.ReactNode }) {

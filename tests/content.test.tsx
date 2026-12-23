@@ -182,7 +182,7 @@ test('the CV page renders its sections and nothing is empty', () => {
     }
   }
   // The CV must stay reachable from the home page and lead back to it.
-  assert.ok(html.includes('href="index.html"'), 'the CV has no way back home');
+  assert.ok(html.includes('href="./"'), 'the CV must link back to its locale home directory');
   assert.ok(renderToStaticMarkup(<App />).includes('href="cv.html"'), 'no CV link in the navigation');
 });
 

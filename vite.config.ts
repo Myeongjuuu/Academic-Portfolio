@@ -26,4 +26,20 @@ function siteMetadata() {
   };
 }
 
-export default defineConfig({ plugins: [react(), siteMetadata()], base: './' });
+export default defineConfig({
+  plugins: [react(), siteMetadata()],
+  base: './',
+  build: {
+    // GitHub Pages can cache an older HTML document across deployments. Keep
+    // its entry URLs valid; prerender adds a revision query to fresh documents.
+    cssCodeSplit: false,
+    rollupOptions: {
+      output: {
+        entryFileNames: 'assets/portfolio.js',
+        assetFileNames: asset => asset.names.some(name => name.endsWith('.css'))
+          ? 'assets/portfolio.css'
+          : 'assets/[name]-[hash][extname]',
+      },
+    },
+  },
+});
